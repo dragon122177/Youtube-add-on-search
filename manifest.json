@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "VH Video Finder",
+  "version": "0.1.0",
+  "description": "Búsquedas de YouTube por fechas, canal y título, sin servicios externos.",
+  "permissions": ["storage"],
+  "action": {"default_title": "VH Video Finder", "default_popup": "popup/index.html", "default_icon": "icon.svg"},
+  "icons": {"48": "icon.svg", "96": "icon.svg"},
+  "background": {"scripts": ["core.js", "background.js"]},
+  "content_scripts": [{"matches": ["https://www.youtube.com/*"], "js": ["core.js", "content.js"], "css": ["content.css"], "run_at": "document_idle"}],
+  "browser_specific_settings": {"gecko": {"id": "vh-video-finder@vcvh.local", "strict_min_version": "140.0", "data_collection_permissions": {"required": ["none"]}}}
+}

@@ -1,0 +1,14 @@
+const test=require('node:test');const assert=require('node:assert/strict');const V=require('../core.js');
+const b={mode:'any',query:'Blender',channel:'',strict:true,hideShorts:true,hideNoise:true};
+test('rango inclusivo solicitado, límite superior siguiente día',()=>{const x=V.build({...b,mode:'range',from:'2018-01-01',to:'2018-12-31'});assert.equal(new URL(x.url).searchParams.get('search_query'),'Blender after:2018-01-01 before:2019-01-01');});
+test('mes bisiesto',()=>assert.deepEqual(V.range({mode:'month',year:'2024',month:'2'}),{from:'2024-02-01',to:'2024-02-29'}));
+test('diciembre',()=>assert.deepEqual(V.range({mode:'month',year:'2025',month:'12'}),{from:'2025-12-01',to:'2025-12-31'}));
+test('año',()=>assert.deepEqual(V.range({mode:'year',year:'2005'}),{from:'2005-01-01',to:'2005-12-31'}));
+test('rango invertido y fecha inexistente',()=>{assert.throws(()=>V.range({mode:'range',from:'2020-03-01',to:'2020-01-01'}));assert.throws(()=>V.range({mode:'range',from:'2023-02-29'}));});
+test('canal por handle y URL',()=>{assert.equal(new URL(V.build({...b,channel:'@canal'}).url).pathname,'/@canal/search');assert.equal(V.channelPath('https://www.youtube.com/@canal/videos'),'/@canal');assert.equal(new URL(V.build({...b,query:'',channel:'@canal'}).url).pathname,'/@canal/videos');});
+test('canal por ID, nombre y handle Unicode',()=>{assert.equal(V.channelPath('UC'+'a'.repeat(22)),'/channel/UC'+'a'.repeat(22));assert.equal(V.channelPath('Nombre de canal'),'');assert.equal(decodeURIComponent(new URL(V.build({...b,channel:'@日本'}).url).pathname),'/@日本/search');});
+test('rechaza URL ajena y videos',()=>{assert.throws(()=>V.channelPath('https://evil.example/@canal'));assert.throws(()=>V.channelPath('https://youtube.com/watch?v=1'));});
+test('palabras y exclusiones',()=>{const x=V.build({...b,exact:'tutorial completo',required:'español, paso a paso',excluded:'reacción, en vivo'});assert.equal(new URL(x.url).searchParams.get('search_query'),'Blender "tutorial completo" español "paso a paso" -reacción -"en vivo"');assert.equal(V.matchesTitle('Tutorial completo español paso a paso','Canal',x.filters),true);assert.equal(V.matchesTitle('Tutorial completo español paso a paso en vivo','Canal',x.filters),false);});
+test('canal por nombre filtro local',()=>{const x=V.build({...b,channel:'Mi Canal'});assert.equal(V.matchesTitle('Blender','Mi Canal oficial',x.filters),true);assert.equal(V.matchesTitle('Blender','Otro',x.filters),false);assert.equal(V.matchesTitle('Blender','',x.filters),false);});
+test('evitar aplicar filtros tras cambiar búsqueda',()=>{assert.equal(V.sameSearch('https://www.youtube.com/results?search_query=a&x=2','https://www.youtube.com/results?search_query=a'),true);assert.equal(V.sameSearch('https://www.youtube.com/results?search_query=b','https://www.youtube.com/results?search_query=a'),false);});
+test('búsqueda vacía',()=>assert.throws(()=>V.build({...b,query:''})));
