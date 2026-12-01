@@ -46,7 +46,7 @@ globalThis.VHStrings={
     "clearHistory": "Clear history",
     "empty": "Nothing yet",
     "delete": "Delete",
-    "footer": "v0.7.0 · Local · No API key · Loaded results only",
+    "footer": "v0.8.0 · Local · No API key · Loaded results only",
     "bounds": "Check numeric ranges.",
     "channels": "Use up to five channels.",
     "invalid": "Check the query, dates and channel URLs.",
@@ -138,10 +138,14 @@ globalThis.VHStrings={
     "searchExplorer": "Open separate explorer",
     "inlineView": "Sorted view here",
     "nativeView": "Hide sorted view",
-    "inlineHint": "Loaded videos from this source; native results remain below. Likes require the separate explorer.",
+    "inlineHint": "Loaded videos from this source; native results remain below. Complete dates and likes on demand.",
     "viewMode": "Layout",
     "grid": "Grid",
-    "list": "List"
+    "list": "List",
+    "pauseBlacklist": "Pause blacklist",
+    "resumeBlacklist": "Resume blacklist",
+    "blacklistPaused": "Blacklist paused",
+    "requestBusy": "Another metadata request is active or the session ended."
   },
   "es": {
     "tag": "Encuentra lo que buscas, no lo que te recomiendan.",
@@ -190,7 +194,7 @@ globalThis.VHStrings={
     "clearHistory": "Borrar historial",
     "empty": "Todavía no hay entradas",
     "delete": "Eliminar",
-    "footer": "v0.7.0 · Local · Sin API key · Solo resultados cargados",
+    "footer": "v0.8.0 · Local · Sin API key · Solo resultados cargados",
     "bounds": "Revisa los rangos numéricos.",
     "channels": "Usa hasta cinco canales.",
     "invalid": "Revisa la búsqueda, fechas y enlaces de canales.",
@@ -282,10 +286,14 @@ globalThis.VHStrings={
     "searchExplorer": "Abrir explorador separado",
     "inlineView": "Ver ordenados aquí",
     "nativeView": "Ocultar vista ordenada",
-    "inlineHint": "Videos cargados de esta fuente; los resultados nativos siguen debajo. Los likes requieren el explorador separado.",
+    "inlineHint": "Videos cargados de esta fuente; los resultados nativos siguen debajo. Completa fechas y likes cuando quieras.",
     "viewMode": "Vista",
     "grid": "Cuadrícula",
-    "list": "Lista"
+    "list": "Lista",
+    "pauseBlacklist": "Pausar lista negra",
+    "resumeBlacklist": "Reactivar lista negra",
+    "blacklistPaused": "Lista negra pausada",
+    "requestBusy": "Hay otra consulta activa o la sesión terminó."
   }
 };
 (function locale(root){

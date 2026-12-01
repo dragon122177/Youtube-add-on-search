@@ -55,3 +55,7 @@ Las fechas de carga se identifican cuando la fecha de publicación no está disp
 ## 0.7.0 — búsqueda visual
 - Cuadrícula y lista con miniaturas de YouTube de carga diferida y duración superpuesta, compartidas entre el explorador y la vista integrada. Si falla una imagen queda un fondo neutro. Las miniaturas se solicitan al CDN de YouTube (`i.ytimg.com`), sin referente; sin permisos de host nuevos.
 - La búsqueda normal o de un canal desde la barra de YouTube abre la fuente con un panel ordenado dentro de YouTube, encima de los resultados nativos. El explorador separado sigue creándose en segundo plano para funciones completas, múltiples canales y metadatos. Varios canales abren el explorador. La vista integrada muestra solo datos recopilados de esa fuente; desplázate por los resultados nativos para cargar más. No modifica su orden. Alterna con Ver ordenados aquí / Ocultar vista ordenada. Pendiente probar Firefox/YouTube real.
+
+## 0.8.0 — controles integrados
+- Completar fechas/likes, cancelar, guardar resultados, filtrar títulos/canales e incluir fechas desconocidas directamente en YouTube. Las consultas comparten bloqueo por sesión y autorización de fuente; solo solicitan IDs recopilados. Sin bucle automático.
+- Pausar/reactivar la lista negra persistente en todas las vistas y tarjetas nativas detectadas, sin borrar entradas. Deshacer el último bloqueo integrado. La pausa persiste hasta reactivarla. Sin permisos nuevos. Pendiente validación real.
