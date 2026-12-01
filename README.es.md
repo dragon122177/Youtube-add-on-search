@@ -1,0 +1,22 @@
+# VH Video Finder 0.2.0
+
+Español | [English](README.md)
+
+Extensión ligera para Firefox 140+. Interfaz en inglés y español, detección automática y selector persistente. Sin API key, servicios externos, telemetría propia ni dependencias de ejecución.
+
+## Instalación temporal
+Descarga y extrae el ZIP, abre `about:debugging#/runtime/this-firefox`, elige Cargar complemento temporal y selecciona `manifest.json`. Ancla la extensión. Para instalación permanente en Firefox estándar se requiere firma de Mozilla; aún no hay XPI firmado.
+
+## Funciones
+- Palabras, frases exactas, inclusiones/exclusiones, año/mes/intervalo (mismo inicio y fin para un día).
+- Hasta cinco canales por búsqueda en pestañas fuente separadas; inclusiones, exclusiones y lista negra permanente.
+- Explorador independiente, orden por antigüedad, visitas y duración; filtros numéricos y por tipo (videos, Shorts, directos), opción de incluir valores desconocidos.
+- Modo videos olvidados (2008–2015, hasta 1,000 visitas), 30 búsquedas guardadas, 30 recientes, exportación CSV/JSON.
+- Concentración: oculta estantes reconocidos solo en pestañas fuente; el explorador no tiene recomendaciones.
+- Abre una fuente y desplázate manualmente para recopilar más; máximo 500 IDs por fuente, sin duplicados entre fuentes.
+
+## Límites y privacidad
+YouTube proporciona y puede personalizar los resultados e ignorar operadores de fecha. Las fechas relativas y visitas abreviadas son aproximadas. Solo se verifican fechas exactas si están disponibles. Datos desconocidos se excluyen cuando hay límites numéricos salvo opción explícita. Solo formatos detectados y metadatos en inglés/español; los directos dependen de etiquetas visibles. No hay índice exhaustivo, filtro por suscriptores, ocultación global del feed ni desplazamiento automático. Las fuentes pueden necesitar activación. Cerrar el explorador original termina la recopilación. Resultados en almacenamiento de sesión; preferencias, lista negra e historial locales. No lee historial de Firefox. YouTube recibe las consultas.
+
+## Verificación
+Ejecuta `node --test tests/*.test.js`. Faltan pruebas reales en Firefox/YouTube en ambos idiomas y firma de Mozilla.

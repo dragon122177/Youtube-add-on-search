@@ -1,17 +1,9 @@
-'use strict';
-const key = id => 'search:'+id;
-browser.runtime.onMessage.addListener((message,sender)=>{
-  if(message?.type==='vh-open' && sender.url?.startsWith(browser.runtime.getURL('popup/'))){
-    return (async()=>{
-      const data=VH.build(message.form);
-      const tab=await browser.tabs.create({url:'about:blank',active:true});
-      try{await browser.storage.session.set({[key(tab.id)]:data});await browser.tabs.update(tab.id,{url:data.url});}
-      catch(e){await browser.storage.session.remove(key(tab.id));await browser.tabs.remove(tab.id).catch(()=>{});throw e;}
-      return true;
-    })();
-  }
-  if(message?.type==='vh-config'&&Number.isInteger(sender.tab?.id)){
-    return browser.storage.session.get(key(sender.tab.id)).then(x=>x[key(sender.tab.id)]||null);
-  }
-});
-browser.tabs.onRemoved.addListener(id=>browser.storage.session.remove(key(id)).catch(()=>{}));
+(function background(){
+ const sk=id=>'search:'+id,rk=id=>'run:'+id,dk=id=>'dashboard:'+id,rowk=(run,id)=>'rows:'+run+':'+id,S=browser.storage.session;
+ async function start(f){VHF.bounds(f);const ch=VHF.list(f.channel);if(ch.length>5)throw Error('channels');const specs=(ch.length?ch:['']).map(channel=>({...VH.build({...f,channel}),channel}));const run=crypto.randomUUID(),sources=[],ids=[];try{const dash=await browser.tabs.create({url:'about:blank',active:false});ids.push(dash.id);for(const spec of specs){const tab=await browser.tabs.create({url:'about:blank',active:false});ids.push(tab.id);sources.push({id:tab.id,url:spec.url,channel:spec.channel});await S.set({[sk(tab.id)]:{...spec,run,form:f}});}await S.set({[rk(run)]:{form:{...f,...specs[0].range},sources,dashboard:dash.id},[dk(dash.id)]:run});for(const s of sources)await browser.tabs.update(s.id,{url:s.url});await browser.tabs.update(dash.id,{url:browser.runtime.getURL('results/index.html?run='+run),active:true});return true;}catch(e){await S.remove([rk(run),...ids.flatMap(i=>[sk(i),dk(i),rowk(run,i)])]).catch(()=>{});for(const id of ids)await browser.tabs.remove(id).catch(()=>{});throw e;}}
+ browser.runtime.onMessage.addListener((m,s)=>{if(m?.type==='vh-open'&&s.url?.startsWith(browser.runtime.getURL('popup/')))return start(m.form);
+ if(m?.type==='vh-config'&&Number.isInteger(s.tab?.id))return S.get(sk(s.tab.id)).then(d=>d[sk(s.tab.id)]||null);
+ if(m?.type==='vh-rows'&&Number.isInteger(s.tab?.id)&&Array.isArray(m.rows))return(async()=>{const i=s.tab.id,c=(await S.get(sk(i)))[sk(i)];if(!c||!VH.sameSearch(s.url,c.url)||!VH.sameSearch(m.url,c.url)||!(await S.get(rk(c.run)))[rk(c.run)])return false;await S.set({[rowk(c.run,i)]:m.rows.slice(0,500).filter(r=>VHF.id(r.url)===r.id&&typeof r.title==='string')});return true;})();
+ if(m?.type==='vh-source'&&s.url?.startsWith(browser.runtime.getURL('results/')))return(async()=>{const d=(await S.get(rk(m.run)))[rk(m.run)];if(!d||!d.sources.some(x=>x.id===m.id))return false;try{await browser.tabs.update(m.id,{active:true});return true;}catch{return false;}})();});
+ browser.tabs.onRemoved.addListener(i=>{(async()=>{const d=await S.get([sk(i),dk(i)]),run=d[dk(i)];if(run){const v=(await S.get(rk(run)))[rk(run)];if(v)await S.remove([rk(run),...v.sources.flatMap(s=>[rowk(run,s.id),sk(s.id)])]);}await S.remove([sk(i),dk(i)]);})().catch(()=>{});});
+})();
