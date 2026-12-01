@@ -1,4 +1,4 @@
-# VH Video Finder 0.6.0
+# VH Video Finder 0.7.0
 
 English | [Español](README.es.md)
 
@@ -51,3 +51,7 @@ Upload dates are explicitly labeled when publication dates are unavailable.
 - Source focus changes avoid redundant DOM attribute writes. Live Firefox validation remains required.
 
 - Explorer controls and local filter survive page refresh within the active browser session. Saved result snapshots explicitly report truncation. Run `npm test` with Node.js 20+ (no install needed).
+
+## 0.7.0 — visual search
+- Grid and list layouts with lazy YouTube thumbnails and duration overlays, shared across the explorer and YouTube source view. Missing images degrade to a neutral placeholder. Thumbnail requests go to YouTube's image CDN (`i.ytimg.com`), with no referrer; no new extension host permissions.
+- A single-channel/normal search from the YouTube toolbar opens the source tab with an embedded sorted panel above native results. A separate explorer is still created in the background, and remains the complete multi-channel/metadata/archive interface. Multi-channel searches open the separate explorer. The embedded view only displays collected rows of its current source; scroll native results to collect more. It does not modify native ordering. Toggle via Sorted view here / Hide sorted view. Live Firefox/YouTube integration remains unverified.

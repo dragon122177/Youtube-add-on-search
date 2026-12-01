@@ -22,6 +22,7 @@ async function exercise(code,S,F,C,A,assert){
  assert.equal(await send(msg([a]),source),false);
  assert.ok(!('run:run-1' in store));assert.ok(!('rows:run-1:2' in store));
  assert.equal(await send({type:'vh-open-archive',id:index[0].id},popup),true);assert.equal(store['run:run-3'].archived,true);assert.equal(store['rows:run-3:-1'].length,2);assert.equal(tabs.size,2);await send({type:'vh-delete-archive',id:index[0].id},popup);assert.equal((await send({type:'vh-archives'},popup)).length,0);assert.equal(store['rows:run-3:-1'].length,2);
+ const quickSender={url:source.url,tab:{id:2}};assert.equal(await send({type:'vh-quick',form:{query:'new',mode:'any'},inline:true},quickSender),true);assert.equal(store['search:5'].inline,true);assert.equal(store['run:run-4'].dashboard,4);assert.equal(updates[updates.length-1][0],5);assert.equal(updates[updates.length-1][1].active,true);const qs={url:'https://www.youtube.com/results?search_query=new',tab:{id:5}};assert.equal(await send({type:'vh-rows',url:qs.url,rows:[a]},qs),true);assert.equal((await send({type:'vh-inline-data'},qs)).rows.length,1);assert.equal(await send({type:'vh-inline-data'},{...qs,url:'https://www.youtube.com/watch?v=abcdefghijk'}),null);assert.deepEqual(await send({type:'vh-inline-block',channel:'@example'},qs),['@example']);
  return true;
 }
 test('background preserves rows, validates sources and cleans ended sessions',()=>exercise(fs.readFileSync(path.join(__dirname,'../background.js'),'utf8'),S,F,C,A,assert));

@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),V=require('../cards');
+test('canonical thumbnail and video URLs',()=>{assert.equal(V.thumbnail('abcdefghijk'),'https://i.ytimg.com/vi/abcdefghijk/mqdefault.jpg');assert.equal(V.thumbnail('../evil'),null);assert.equal(V.video({id:'abcdefghijk',url:'https://evil.test',kind:'short'}),'https://www.youtube.com/shorts/abcdefghijk');assert.equal(V.video({id:'bad'}),null);});
+test('duration label handles hours and missing values',()=>{assert.equal(V.duration(65),'1:05');assert.equal(V.duration(3723),'1:02:03');assert.equal(V.duration(null),'');assert.equal(V.duration(-1),'');});

@@ -46,7 +46,7 @@ globalThis.VHStrings={
     "clearHistory": "Clear history",
     "empty": "Nothing yet",
     "delete": "Delete",
-    "footer": "v0.6.0 · Local · No API key · Loaded results only",
+    "footer": "v0.7.0 · Local · No API key · Loaded results only",
     "bounds": "Check numeric ranges.",
     "channels": "Use up to five channels.",
     "invalid": "Check the query, dates and channel URLs.",
@@ -68,7 +68,7 @@ globalThis.VHStrings={
     "sourceGone": "Source closed. Start a new search.",
     "none": "No matching loaded results yet.",
     "toolbar": "Advanced search",
-    "compactHint": "Search independently of the feed. Opens sorted explorer.",
+    "compactHint": "Search in YouTube with a sorted view, or open the separate explorer. Multiple channels use the explorer.",
     "full": "More filters",
     "close": "Close",
     "searchPlaceholder": "Video keywords",
@@ -133,7 +133,15 @@ globalThis.VHStrings={
     "deleteArchive": "Delete these saved results?",
     "cancelDetails": "Cancel requests",
     "archiveTruncated": "Only the first 500 collected videos are saved.",
-    "rateLimited": "YouTube temporarily limited requests. Try again later."
+    "rateLimited": "YouTube temporarily limited requests. Try again later.",
+    "searchHere": "Search in YouTube",
+    "searchExplorer": "Open separate explorer",
+    "inlineView": "Sorted view here",
+    "nativeView": "Hide sorted view",
+    "inlineHint": "Loaded videos from this source; native results remain below. Likes require the separate explorer.",
+    "viewMode": "Layout",
+    "grid": "Grid",
+    "list": "List"
   },
   "es": {
     "tag": "Encuentra lo que buscas, no lo que te recomiendan.",
@@ -182,7 +190,7 @@ globalThis.VHStrings={
     "clearHistory": "Borrar historial",
     "empty": "Todavía no hay entradas",
     "delete": "Eliminar",
-    "footer": "v0.6.0 · Local · Sin API key · Solo resultados cargados",
+    "footer": "v0.7.0 · Local · Sin API key · Solo resultados cargados",
     "bounds": "Revisa los rangos numéricos.",
     "channels": "Usa hasta cinco canales.",
     "invalid": "Revisa la búsqueda, fechas y enlaces de canales.",
@@ -204,7 +212,7 @@ globalThis.VHStrings={
     "sourceGone": "Fuente cerrada. Inicia otra búsqueda.",
     "none": "Aún no hay resultados cargados que coincidan.",
     "toolbar": "Búsqueda avanzada",
-    "compactHint": "Busca sin depender del feed. Abre el explorador ordenado.",
+    "compactHint": "Busca dentro de YouTube con vista ordenada o abre el explorador separado. Varios canales usan el explorador.",
     "full": "Más filtros",
     "close": "Cerrar",
     "searchPlaceholder": "Palabras del video",
@@ -269,7 +277,15 @@ globalThis.VHStrings={
     "deleteArchive": "¿Eliminar estos resultados guardados?",
     "cancelDetails": "Cancelar consultas",
     "archiveTruncated": "Solo se guardan los primeros 500 videos recopilados.",
-    "rateLimited": "YouTube limitó temporalmente las consultas. Intenta más tarde."
+    "rateLimited": "YouTube limitó temporalmente las consultas. Intenta más tarde.",
+    "searchHere": "Buscar en YouTube",
+    "searchExplorer": "Abrir explorador separado",
+    "inlineView": "Ver ordenados aquí",
+    "nativeView": "Ocultar vista ordenada",
+    "inlineHint": "Videos cargados de esta fuente; los resultados nativos siguen debajo. Los likes requieren el explorador separado.",
+    "viewMode": "Vista",
+    "grid": "Cuadrícula",
+    "list": "Lista"
   }
 };
 (function locale(root){

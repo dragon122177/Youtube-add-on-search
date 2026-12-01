@@ -1,4 +1,4 @@
-# VH Video Finder 0.6.0
+# VH Video Finder 0.7.0
 
 Español | [English](README.md)
 
@@ -51,3 +51,7 @@ Las fechas de carga se identifican cuando la fecha de publicación no está disp
 - Evita escrituras DOM redundantes en el modo concentración. Falta validación en Firefox real.
 
 - Los controles y filtro local se conservan al recargar dentro de la sesión. Las copias avisan si se recortan. Ejecuta `npm test` con Node.js 20+ (sin instalación de dependencias).
+
+## 0.7.0 — búsqueda visual
+- Cuadrícula y lista con miniaturas de YouTube de carga diferida y duración superpuesta, compartidas entre el explorador y la vista integrada. Si falla una imagen queda un fondo neutro. Las miniaturas se solicitan al CDN de YouTube (`i.ytimg.com`), sin referente; sin permisos de host nuevos.
+- La búsqueda normal o de un canal desde la barra de YouTube abre la fuente con un panel ordenado dentro de YouTube, encima de los resultados nativos. El explorador separado sigue creándose en segundo plano para funciones completas, múltiples canales y metadatos. Varios canales abren el explorador. La vista integrada muestra solo datos recopilados de esa fuente; desplázate por los resultados nativos para cargar más. No modifica su orden. Alterna con Ver ordenados aquí / Ocultar vista ordenada. Pendiente probar Firefox/YouTube real.
