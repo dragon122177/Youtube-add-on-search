@@ -1,4 +1,4 @@
-# VH Video Finder 0.4.0
+# VH Video Finder 0.5.0
 
 English | [Español](README.es.md)
 
@@ -31,3 +31,10 @@ Run `node --test tests/*.test.js`. Manual testing in Firefox against live YouTub
 - Quick calendar presets, rolling 2/5 years and manual ranges. Approximate dates are kept only when their estimated age interval overlaps the requested range; unknown dates excluded by default when a date range is active.
 - Editable channel blacklist (exact names, handles or channel URLs), hides recognized cards on ordinary YouTube pages and in the explorer. Does not block visiting a channel or watching a video; undetected channel metadata can prevent hiding.
 - Likes sorting and CSV/JSON export. Explicit Load likes requests at most 10 public YouTube watch pages per click, without account credentials; no playback or liking actions. Counts are only available if recognized in public page data; missing values stay unknown and sort last. Adds explicit host permission for YouTube only. No API key. Live compatibility not verified.
+
+## 0.5.0
+- Redesigned explorer: query and date summary, compact controls, coverage indicators, 40 results per page, local title/channel filter, undo channel block and a new-search shortcut.
+- Load more activates the selected source and scrolls once; closing source tabs is explicit and only closes tabs still showing the original search. Collected results remain available until the explorer closes. No automatic scrolling loop or automatic tab closure.
+- The former likes request now attempts to read exact publication date, views, duration and likes from public watch-page data, with 10 requests per click and retry for unavailable pages. Results excluded due to unknown dates can also be checked. No new permissions. Public data may be unavailable or change; live Firefox verification remains pending.
+
+Upload dates are explicitly labeled when publication dates are unavailable.

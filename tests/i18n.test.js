@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict');const locale=require('../i18n');
+test('English and Spanish translation keys match',()=>{assert.deepEqual(Object.keys(globalThis.VHStrings.en).sort(),Object.keys(globalThis.VHStrings.es).sort());for(const k of Object.keys(globalThis.VHStrings.en)){assert.ok(globalThis.VHStrings.en[k]);assert.ok(globalThis.VHStrings.es[k]);}});
+test('automatic and explicit locale selection',()=>{assert.equal(locale.resolve('auto','es-MX'),'es');assert.equal(locale.resolve('en','es-MX'),'en');assert.equal(locale.resolve('auto','ja-JP'),'en');});

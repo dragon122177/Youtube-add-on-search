@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),L=require('../likes');
+const id='abcdefghijk',fixture=(videoId,extra={},micro={})=>'var ytInitialPlayerResponse = '+JSON.stringify({videoDetails:{videoId,...extra},microformat:{playerMicroformatRenderer:micro}})+';';
+test('verified player details',()=>{const r=L.details(fixture(id,{viewCount:'123',lengthSeconds:'90'},{publishDate:'2025-12-15'}),id);assert.equal(r.date.time,Date.UTC(2025,11,15));assert.equal(r.date.approx,false);assert.equal(r.views,123);assert.equal(r.seconds,90);});
+test('invalid or mismatched details are not fabricated',()=>{assert.equal(L.details(fixture('xxxxxxxxxxx',{viewCount:'123'}),id),null);assert.equal(L.details(fixture(id,{}, {publishDate:'2025-02-30'}),id),null);assert.equal(L.details(fixture(id,{viewCount:'-1',lengthSeconds:'0'}),id),null);});
+test('upload date fallback',()=>{const d=L.details(fixture(id,{}, {uploadDate:'2024-02-29T01:00:00Z'}),id).date;assert.equal(d.time,Date.UTC(2024,1,29));assert.equal(d.source,'uploaded')});

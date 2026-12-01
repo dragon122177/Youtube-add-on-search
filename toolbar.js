@@ -25,6 +25,6 @@
  }
  function schedule(){if(!scheduled){scheduled=true;setTimeout(mount,250);}}
  document.addEventListener('yt-navigate-finish',schedule);const observer=new MutationObserver(()=>{if(!host?.isConnected)schedule();});observer.observe(document.documentElement,{childList:true,subtree:true});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){capture();open=false;render();}});
+ document.addEventListener('pointerdown',e=>{if(open&&!busy&&host&&!e.composedPath().includes(host)){capture();open=false;render();}},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){capture();open=false;render();}});
  VHI.get().then(v=>{pref=v;lang=VHI.resolvePref(v);if(open)capture();render();}).catch(()=>{});VHI.subscribe((l,v)=>{if(open)capture();lang=l;pref=v;render();});schedule();
 })();

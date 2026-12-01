@@ -13,5 +13,6 @@
   const primary=data?.contents?.twoColumnWatchNextResults?.results?.results?.contents; if(primary)scan(primary);
   return found;
  }
- const api={validId,count,jsonAt,parse};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VHL=api;
+ function details(html,id){if(!validId(id))return null;const p=jsonAt(html,'ytInitialPlayerResponse');if(p?.videoDetails?.videoId!==id)return null;const micro=p.microformat?.playerMicroformatRenderer||{},out={};const raw=micro.publishDate||micro.uploadDate;if(typeof raw==='string'&&/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(raw)){const iso=raw.slice(0,10),time=Date.parse(iso+'T00:00:00Z');if(Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===iso){out.date={time,approx:false,source:micro.publishDate?'published':'uploaded'};out.dateText=iso;}}const v=p.videoDetails.viewCount;if(typeof v==='string'&&/^\d+$/.test(v)&&Number.isSafeInteger(Number(v))){out.views=Number(v);out.viewsText='';}const sec=p.videoDetails.lengthSeconds;if(typeof sec==='string'&&/^\d+$/.test(sec)&&Number.isSafeInteger(Number(sec))&&Number(sec)>0)out.seconds=Number(sec);const l=parse(html,id);if(l)Object.assign(out,l);return Object.keys(out).length?out:null;}
+ const api={validId,count,jsonAt,parse,details};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VHL=api;
 })(globalThis);

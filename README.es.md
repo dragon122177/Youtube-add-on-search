@@ -1,4 +1,4 @@
-# VH Video Finder 0.4.0
+# VH Video Finder 0.5.0
 
 Español | [English](README.md)
 
@@ -31,3 +31,10 @@ Ejecuta `node --test tests/*.test.js`. Faltan pruebas reales en Firefox/YouTube 
 - Fechas rápidas por año, últimos 2/5 años e intervalo manual. Fechas aproximadas se conservan si su intervalo estimado coincide con el solicitado; desconocidas se excluyen por defecto con filtro de fecha.
 - Lista negra editable (nombres exactos, @usuarios o URLs); oculta tarjetas reconocidas en YouTube habitual y el explorador. No impide visitar canales ni reproducir videos; metadatos de canal ausentes pueden impedir ocultarlos.
 - Orden por likes y exportación CSV/JSON. Cargar likes consulta explícitamente hasta 10 páginas públicas por clic, sin credenciales de cuenta; no reproduce ni da likes. Si no se reconoce el contador queda desconocido y se ordena al final. Permiso explícito de host solo para YouTube. Sin API key. Compatibilidad real pendiente.
+
+## 0.5.0
+- Explorador rediseñado: consulta e intervalo visibles, controles compactos, cobertura de datos, 40 resultados por página, filtro local de título/canal, deshacer bloqueo y nueva búsqueda.
+- Cargar más activa la fuente y desplaza una vez; cerrar fuentes es explícito y solo cierra las pestañas que conservan la búsqueda original. Los resultados se conservan hasta cerrar el explorador. Sin desplazamiento en bucle ni cierre automático.
+- La consulta de likes ahora intenta leer fecha exacta, visitas, duración y likes de páginas públicas, 10 por clic, con reintento de páginas no disponibles. También permite consultar resultados excluidos por fecha desconocida. Sin permisos nuevos. Los datos públicos pueden faltar o cambiar; pendiente verificar Firefox real.
+
+Las fechas de carga se identifican cuando la fecha de publicación no está disponible.
