@@ -1,4 +1,4 @@
-# VH Video Finder 0.5.1
+# VH Video Finder 0.6.0
 
 English | [Español](README.es.md)
 
@@ -44,3 +44,10 @@ Upload dates are explicitly labeled when publication dates are unavailable.
 - Preserve case-sensitive channel IDs, normalize handles and URLs, and avoid duplicate blacklist aliases of the same textual key. Retry partially missing public metadata without deleting already recovered fields. Browser integration still requires manual testing.
 
 - Regression tests exercise concurrent row updates, source reloads, navigation and session cleanup using a mocked browser API.
+
+## 0.6.0 — recovery and safety
+- Explicitly save up to five local result snapshots (first 500 collected unique videos per snapshot; bounded total storage, no silent eviction). Open them from Saved results after browser restart. Saved copies use original query filters and have no live source tabs. Delete copies individually. Search terms and metadata are stored locally only when saved.
+- Cancel public metadata requests; stop on HTTP 429/503, limit individual response size to 5 MB, and preserve higher-quality dates and likes. No extra permissions or runtime dependencies.
+- Source focus changes avoid redundant DOM attribute writes. Live Firefox validation remains required.
+
+- Explorer controls and local filter survive page refresh within the active browser session. Saved result snapshots explicitly report truncation. Run `npm test` with Node.js 20+ (no install needed).

@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),A=require('../archive'),S=require('../state');
+const row={id:'abcdefghijk',title:'Test',url:'https://evil.example',views:10,date:{time:100,approx:false}};
+test('snapshot canonicalizes URL and bounds rows',()=>{const x=A.snapshot('x',{query:'q'},[row,row,{id:'invalid',title:'bad'}],42);assert.equal(x.rows.length,1);assert.equal(x.rows[0].url,'https://www.youtube.com/watch?v=abcdefghijk');assert.equal(x.created,42);assert.equal(x.form.query,'q');});
+test('archive does not silently evict saved copies',()=>{let a=[];for(let i=0;i<5;i++)a=A.put(a,A.snapshot(String(i),{},[row]));assert.equal(A.index(a).length,5);assert.throws(()=>A.put(a,A.snapshot('six',{},[row])));});
+test('detail merging preserves exact publication and likes',()=>{const a={date:{time:100,approx:false,source:'published'},dateText:'exact',likes:10,likesApprox:false};const b={date:{time:200,approx:false,source:'uploaded'},dateText:'upload',likes:20,likesApprox:true,views:30};const r=S.mergeDetails(a,b);assert.equal(r.date.time,100);assert.equal(r.dateText,'exact');assert.equal(r.likes,10);assert.equal(r.views,30);});

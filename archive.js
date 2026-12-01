@@ -1,0 +1,10 @@
+(function archive(root){
+ const MAX=5,ROWS=500,MAX_BYTES=1800000;
+ function compact(r){if(!r||!/^[A-Za-z0-9_-]{11}$/.test(r.id||'')||typeof r.title!=='string'||!r.title.trim())return null;const text=(s,n)=>String(s??'').slice(0,n),num=v=>Number.isSafeInteger(v)&&v>=0?v:null;
+ const date=Number.isFinite(r.date?.time)&&Math.abs(r.date.time)<8.64e15?{time:r.date.time,approx:!!r.date.approx,...(Number.isFinite(r.date.uncertainty)?{uncertainty:r.date.uncertainty}:{}),...(['published','uploaded'].includes(r.date.source)?{source:r.date.source}:{})}:null;
+ return {id:r.id,url:'https://www.youtube.com/'+(r.kind==='short'?'shorts/'+r.id:'watch?v='+r.id),title:text(r.title,500),channel:text(r.channel,200),channelPath:text(r.channelPath,300),kind:['video','short','live'].includes(r.kind)?r.kind:'video',views:num(r.views),viewsText:text(r.viewsText,80),seconds:num(r.seconds),date,dateText:text(r.dateText,100),likes:num(r.likes),likesApprox:!!r.likesApprox};}
+ function snapshot(id,form,rows,now=Date.now()){const map=new Map();for(const r of rows){const x=compact(r);if(x&&!map.has(x.id)&&map.size<ROWS)map.set(x.id,x);}const safeForm={};for(const k of ['query','channel','mode','from','to','year','month','exact','required','excluded','excludeChannels','minViews','maxViews','minMinutes','maxMinutes','kind','sort'])if(form[k]!=null)safeForm[k]=String(form[k]).slice(0,500);for(const k of ['strict','keepUnknown','keepUnknownDate','hideNoise'])safeForm[k]=!!form[k];return {id,created:now,form:safeForm,rows:[...map.values()]};}
+ function put(list,entry){const next=[entry,...(Array.isArray(list)?list:[]).filter(x=>x?.id!==entry.id)];if(next.length>MAX)throw Error('archiveLimit');if(JSON.stringify(next).length*2>MAX_BYTES)throw Error('archiveLimit');return next;}
+ function index(list){return (Array.isArray(list)?list:[]).filter(x=>x&&typeof x.id==='string'&&Array.isArray(x.rows)).map(x=>({id:x.id,created:x.created,form:x.form,count:x.rows.length}));}
+ const api={MAX,ROWS,compact,snapshot,put,index};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VHA=api;
+})(globalThis);

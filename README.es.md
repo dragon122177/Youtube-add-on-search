@@ -1,4 +1,4 @@
-# VH Video Finder 0.5.1
+# VH Video Finder 0.6.0
 
 Español | [English](README.md)
 
@@ -44,3 +44,10 @@ Las fechas de carga se identifican cuando la fecha de publicación no está disp
 - Conserva mayúsculas/minúsculas de IDs de canales, normaliza usuarios y enlaces y evita duplicados de la misma clave textual. Reintenta metadatos parcialmente ausentes sin borrar campos recuperados. Falta prueba manual en Firefox real.
 
 - Pruebas de regresión de escrituras simultáneas, recarga, navegación y limpieza de sesión mediante API de navegador simulada.
+
+## 0.6.0 — recuperación y seguridad
+- Guarda explícitamente hasta cinco copias locales de resultados (primeros 500 videos únicos recopilados por copia; almacenamiento total acotado, sin eliminación silenciosa). Abre desde Resultados guardados tras reiniciar. Conservan filtros originales y no tienen pestañas fuente activas. Elimina copias individualmente. Consultas y metadatos se conservan localmente cuando guardas.
+- Cancela consultas públicas de metadatos; se detienen ante HTTP 429/503, limitan respuestas a 5 MB y conservan fechas/likes de mayor calidad. Sin permisos ni dependencias nuevos.
+- Evita escrituras DOM redundantes en el modo concentración. Falta validación en Firefox real.
+
+- Los controles y filtro local se conservan al recargar dentro de la sesión. Las copias avisan si se recortan. Ejecuta `npm test` con Node.js 20+ (sin instalación de dependencias).

@@ -46,7 +46,7 @@ globalThis.VHStrings={
     "clearHistory": "Clear history",
     "empty": "Nothing yet",
     "delete": "Delete",
-    "footer": "v0.5.1 · Local · No API key · Loaded results only",
+    "footer": "v0.6.0 · Local · No API key · Loaded results only",
     "bounds": "Check numeric ranges.",
     "channels": "Use up to five channels.",
     "invalid": "Check the query, dates and channel URLs.",
@@ -124,7 +124,16 @@ globalThis.VHStrings={
     "blackLimit": "Blacklist limit: 200 channels. Remove one first.",
     "channelBlocked": "Blocked:",
     "undo": "Undo",
-    "uploadedDate": "Upload date (publication date unavailable)"
+    "uploadedDate": "Upload date (publication date unavailable)",
+    "archives": "Saved results",
+    "saveResults": "Save collected results",
+    "archiveSaved": "Saved videos:",
+    "archiveLimit": "Saved results limit reached. Delete an older saved search first.",
+    "archiveMode": "Saved results · offline snapshot; no live source tabs",
+    "deleteArchive": "Delete these saved results?",
+    "cancelDetails": "Cancel requests",
+    "archiveTruncated": "Only the first 500 collected videos are saved.",
+    "rateLimited": "YouTube temporarily limited requests. Try again later."
   },
   "es": {
     "tag": "Encuentra lo que buscas, no lo que te recomiendan.",
@@ -173,7 +182,7 @@ globalThis.VHStrings={
     "clearHistory": "Borrar historial",
     "empty": "Todavía no hay entradas",
     "delete": "Eliminar",
-    "footer": "v0.5.1 · Local · Sin API key · Solo resultados cargados",
+    "footer": "v0.6.0 · Local · Sin API key · Solo resultados cargados",
     "bounds": "Revisa los rangos numéricos.",
     "channels": "Usa hasta cinco canales.",
     "invalid": "Revisa la búsqueda, fechas y enlaces de canales.",
@@ -251,7 +260,16 @@ globalThis.VHStrings={
     "blackLimit": "Límite de lista negra: 200 canales. Elimina uno primero.",
     "channelBlocked": "Bloqueado:",
     "undo": "Deshacer",
-    "uploadedDate": "Fecha de carga (publicación no disponible)"
+    "uploadedDate": "Fecha de carga (publicación no disponible)",
+    "archives": "Resultados guardados",
+    "saveResults": "Guardar resultados recopilados",
+    "archiveSaved": "Videos guardados:",
+    "archiveLimit": "Límite de resultados guardados. Elimina una búsqueda guardada anterior.",
+    "archiveMode": "Resultados guardados · copia local; sin pestañas fuente activas",
+    "deleteArchive": "¿Eliminar estos resultados guardados?",
+    "cancelDetails": "Cancelar consultas",
+    "archiveTruncated": "Solo se guardan los primeros 500 videos recopilados.",
+    "rateLimited": "YouTube limitó temporalmente las consultas. Intenta más tarde."
   }
 };
 (function locale(root){

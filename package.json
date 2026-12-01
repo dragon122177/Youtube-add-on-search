@@ -1,0 +1,11 @@
+{
+  "name": "vh-video-finder",
+  "version": "0.6.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

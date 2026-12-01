@@ -3,5 +3,6 @@
  function merge(previous,incoming,better,valid,limit=500){const map=new Map();for(const r of [...(Array.isArray(previous)?previous:[]),...(Array.isArray(incoming)?incoming:[])]){if(!r||!valid(r)||(!map.has(r.id)&&map.size>=limit))continue;map.set(r.id,better(map.get(r.id),r));}return [...map.values()];}
  function sourceMatches(info,tab,source,same){return !!info&&!!tab&&!!source&&tab.id===source.id&&same(tab.url,source.url);}
  function detailCandidates(rows,cache,retry,limit=10){return [...new Set(rows.map(r=>r.id))].filter(id=>retry?Object.prototype.hasOwnProperty.call(cache,id)&&(cache[id]===null||cache[id].likes==null||!cache[id].date||cache[id].date.source==='uploaded'):!Object.prototype.hasOwnProperty.call(cache,id)).slice(0,limit);}
- const api={queue,merge,sourceMatches,detailCandidates};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VHS=api;
+ function mergeDetails(previous,incoming){const a=previous||{},b=incoming||{},out={...a,...b};if(a.date&&(!b.date||!a.date.approx&&(b.date.approx||a.date.source!=='uploaded'&&b.date.source==='uploaded'))){out.date=a.date;out.dateText=a.dateText;}if(Number.isFinite(a.likes)&&(!Number.isFinite(b.likes)||!a.likesApprox&&b.likesApprox)){out.likes=a.likes;out.likesApprox=a.likesApprox;}return out;}
+ const api={queue,merge,sourceMatches,detailCandidates,mergeDetails};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VHS=api;
 })(globalThis);
