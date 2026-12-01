@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "VH Video Finder",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "__MSG_description__",
   "permissions": [
     "storage"
@@ -21,6 +21,7 @@
       "filters.js",
       "chronology.js",
       "i18n.js",
+      "likes.js",
       "background.js"
     ]
   },
@@ -35,7 +36,8 @@
         "chronology.js",
         "i18n.js",
         "content.js",
-        "toolbar.js"
+        "toolbar.js",
+        "blacklist.js"
       ],
       "css": [
         "content.css"
@@ -54,5 +56,8 @@
       }
     }
   },
-  "default_locale": "en"
+  "default_locale": "en",
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ]
 }

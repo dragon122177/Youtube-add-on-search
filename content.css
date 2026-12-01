@@ -1,1 +1,3 @@
 [data-vh-hidden]{display:none!important}#vh-search-status{position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;align-items:center;flex-wrap:wrap;gap:9px;max-width:calc(100vw - 32px);padding:10px 12px;border:1px solid #39445a;border-radius:10px;background:#141b2c;color:#f1f5f9;font:12px system-ui,sans-serif;box-shadow:0 4px 18px #0005}#vh-search-status strong{color:#a8f0d0}#vh-search-status button{background:#202a3d;color:#f1f5f9;border:1px solid #39445a;border-radius:6px;padding:5px 8px;font:inherit;cursor:pointer}#vh-search-status button:focus-visible{outline:2px solid #a8f0d0}
+
+[data-vh-blacklisted]{display:none!important}

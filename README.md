@@ -1,4 +1,4 @@
-# VH Video Finder 0.3.0
+# VH Video Finder 0.4.0
 
 English | [Español](README.es.md)
 
@@ -26,3 +26,8 @@ Run `node --test tests/*.test.js`. Manual testing in Firefox against live YouTub
 - One shared language preference (English, Spanish or browser language), synchronized across open extension views and YouTube panels via storage events. The underlying YouTube UI/video text is not translated.
 - Improved English/Spanish publication-date parsing, including combined metadata, streamed labels and exact dates where provided. Newest/oldest sort uses normalized timestamps, unknown dates always last. Original labels and approximate calendar dates are shown together. Source tabs explicitly retain native YouTube order; use Open sorted results to return to the explorer.
 - Regression checks for 4 years vs 8 months, unknown dates, duplicate metadata and language parity. Live Firefox/YouTube validation remains pending.
+
+## 0.4.0
+- Quick calendar presets, rolling 2/5 years and manual ranges. Approximate dates are kept only when their estimated age interval overlaps the requested range; unknown dates excluded by default when a date range is active.
+- Editable channel blacklist (exact names, handles or channel URLs), hides recognized cards on ordinary YouTube pages and in the explorer. Does not block visiting a channel or watching a video; undetected channel metadata can prevent hiding.
+- Likes sorting and CSV/JSON export. Explicit Load likes requests at most 10 public YouTube watch pages per click, without account credentials; no playback or liking actions. Counts are only available if recognized in public page data; missing values stay unknown and sort last. Adds explicit host permission for YouTube only. No API key. Live compatibility not verified.

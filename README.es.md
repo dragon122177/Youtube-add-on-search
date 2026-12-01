@@ -1,4 +1,4 @@
-# VH Video Finder 0.3.0
+# VH Video Finder 0.4.0
 
 Español | [English](README.md)
 
@@ -26,3 +26,8 @@ Ejecuta `node --test tests/*.test.js`. Faltan pruebas reales en Firefox/YouTube 
 - Una preferencia compartida (inglés, español o idioma del navegador), sincronizada entre vistas abiertas y paneles de YouTube mediante eventos de almacenamiento. No se traduce el texto de YouTube ni los videos.
 - Reconocimiento mejorado de fechas en inglés/español, metadatos combinados, directos y fechas exactas disponibles. Orden por marca temporal normalizada; desconocidas siempre al final. Se muestra etiqueta original y fecha aproximada. Las fuentes conservan el orden nativo de YouTube; Abrir resultados ordenados vuelve al explorador.
 - Pruebas de regresión de 4 años frente a 8 meses, desconocidos, duplicados y paridad de idiomas. Pendiente validación real en Firefox/YouTube.
+
+## 0.4.0
+- Fechas rápidas por año, últimos 2/5 años e intervalo manual. Fechas aproximadas se conservan si su intervalo estimado coincide con el solicitado; desconocidas se excluyen por defecto con filtro de fecha.
+- Lista negra editable (nombres exactos, @usuarios o URLs); oculta tarjetas reconocidas en YouTube habitual y el explorador. No impide visitar canales ni reproducir videos; metadatos de canal ausentes pueden impedir ocultarlos.
+- Orden por likes y exportación CSV/JSON. Cargar likes consulta explícitamente hasta 10 páginas públicas por clic, sin credenciales de cuenta; no reproduce ni da likes. Si no se reconoce el contador queda desconocido y se ordena al final. Permiso explícito de host solo para YouTube. Sin API key. Compatibilidad real pendiente.

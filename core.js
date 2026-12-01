@@ -11,7 +11,12 @@
     return d;
   };
   const shift = (x,n) => {const d=day(x);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
-  function range(f){
+  function range(f,now=new Date()){
+    const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    const today=iso(now),y=now.getFullYear();
+    if(f.mode==='thisYear')return {from:y+'-01-01',to:today};
+    if(f.mode==='lastYear')return {from:(y-1)+'-01-01',to:(y-1)+'-12-31'};
+    if(['last2Years','last5Years','lastMonth','lastWeek'].includes(f.mode)){const d=new Date(now.getTime());if(f.mode==='lastWeek')d.setDate(d.getDate()-7);else {const n=f.mode==='last2Years'?24:f.mode==='last5Years'?60:1,day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()-n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));}return {from:iso(d),to:today};}
     let from=clean(f.from), to=clean(f.to);
     if(f.mode==='year'||f.mode==='month'){
       const y=String(f.year||''); if(!/^\d{4}$/.test(y)||+y<2005||+y>9998)throw Error('Escribe un año válido (desde 2005).');
