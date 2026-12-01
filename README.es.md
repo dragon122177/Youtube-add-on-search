@@ -1,4 +1,4 @@
-# VH Video Finder 0.2.0
+# VH Video Finder 0.3.0
 
 Español | [English](README.md)
 
@@ -20,3 +20,9 @@ YouTube proporciona y puede personalizar los resultados e ignorar operadores de 
 
 ## Verificación
 Ejecuta `node --test tests/*.test.js`. Faltan pruebas reales en Firefox/YouTube en ambos idiomas y firma de Mozilla.
+
+## 0.3.0
+- Búsqueda avanzada compacta junto al buscador de YouTube; reutiliza su consulta y abre el mismo explorador ordenado. Filtros completos desde Firefox o Más filtros.
+- Una preferencia compartida (inglés, español o idioma del navegador), sincronizada entre vistas abiertas y paneles de YouTube mediante eventos de almacenamiento. No se traduce el texto de YouTube ni los videos.
+- Reconocimiento mejorado de fechas en inglés/español, metadatos combinados, directos y fechas exactas disponibles. Orden por marca temporal normalizada; desconocidas siempre al final. Se muestra etiqueta original y fecha aproximada. Las fuentes conservan el orden nativo de YouTube; Abrir resultados ordenados vuelve al explorador.
+- Pruebas de regresión de 4 años frente a 8 meses, desconocidos, duplicados y paridad de idiomas. Pendiente validación real en Firefox/YouTube.

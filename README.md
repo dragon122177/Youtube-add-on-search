@@ -1,4 +1,4 @@
-# VH Video Finder 0.2.0
+# VH Video Finder 0.3.0
 
 English | [Español](README.es.md)
 
@@ -20,3 +20,9 @@ YouTube still supplies and may personalize results. Date operators can be ignore
 
 ## Verification
 Run `node --test tests/*.test.js`. Manual testing in Firefox against live YouTube (both languages, multiple channels, scrolling, filters, export) and Mozilla signing still pending.
+
+## 0.3.0
+- Compact advanced search next to the YouTube search bar; uses current query and opens the same sorted explorer. Full filters remain available via the Firefox icon or More filters.
+- One shared language preference (English, Spanish or browser language), synchronized across open extension views and YouTube panels via storage events. The underlying YouTube UI/video text is not translated.
+- Improved English/Spanish publication-date parsing, including combined metadata, streamed labels and exact dates where provided. Newest/oldest sort uses normalized timestamps, unknown dates always last. Original labels and approximate calendar dates are shown together. Source tabs explicitly retain native YouTube order; use Open sorted results to return to the explorer.
+- Regression checks for 4 years vs 8 months, unknown dates, duplicate metadata and language parity. Live Firefox/YouTube validation remains pending.

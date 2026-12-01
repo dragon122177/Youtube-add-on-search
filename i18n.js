@@ -46,7 +46,7 @@ globalThis.VHStrings={
     "clearHistory": "Clear history",
     "empty": "Nothing yet",
     "delete": "Delete",
-    "footer": "v0.2.0 · Local · No API key · Loaded results only",
+    "footer": "v0.3.0 · Local · No API key · Loaded results only",
     "bounds": "Check numeric ranges.",
     "channels": "Use up to five channels.",
     "invalid": "Check the query, dates and channel URLs.",
@@ -66,7 +66,29 @@ globalThis.VHStrings={
     "count": "shown / collected",
     "closed": "Session ended. Start a new search.",
     "sourceGone": "Source closed. Start a new search.",
-    "none": "No matching loaded results yet."
+    "none": "No matching loaded results yet.",
+    "toolbar": "Advanced search",
+    "compactHint": "Search independently of the feed. Opens sorted explorer.",
+    "full": "More filters",
+    "close": "Close",
+    "searchPlaceholder": "Video keywords",
+    "channelPlaceholder": "@channel or name",
+    "fromDate": "From date",
+    "toDate": "To date",
+    "sourceNative": "YouTube source · native order",
+    "openSorted": "Open sorted results",
+    "pauseFocus": "Pause focus",
+    "resumeFocus": "Resume focus",
+    "collected": "collected · scroll for more",
+    "unknownDate": "Unknown publication date",
+    "approxDate": "Estimated publication date",
+    "exactDate": "Publication date",
+    "language": "Language",
+    "auto": "Browser language",
+    "noDateCount": "without recognized dates (last in date order)",
+    "currentQuery": "Use current YouTube search",
+    "sourceOrderHint": "Sorted order is applied in this explorer, not in the native YouTube source.",
+    "opening": "Opening search…"
   },
   "es": {
     "tag": "Encuentra lo que buscas, no lo que te recomiendan.",
@@ -115,7 +137,7 @@ globalThis.VHStrings={
     "clearHistory": "Borrar historial",
     "empty": "Todavía no hay entradas",
     "delete": "Eliminar",
-    "footer": "v0.2.0 · Local · Sin API key · Solo resultados cargados",
+    "footer": "v0.3.0 · Local · Sin API key · Solo resultados cargados",
     "bounds": "Revisa los rangos numéricos.",
     "channels": "Usa hasta cinco canales.",
     "invalid": "Revisa la búsqueda, fechas y enlaces de canales.",
@@ -135,6 +157,39 @@ globalThis.VHStrings={
     "count": "visibles / recopilados",
     "closed": "Sesión terminada. Inicia otra búsqueda.",
     "sourceGone": "Fuente cerrada. Inicia otra búsqueda.",
-    "none": "Aún no hay resultados cargados que coincidan."
+    "none": "Aún no hay resultados cargados que coincidan.",
+    "toolbar": "Búsqueda avanzada",
+    "compactHint": "Busca sin depender del feed. Abre el explorador ordenado.",
+    "full": "Más filtros",
+    "close": "Cerrar",
+    "searchPlaceholder": "Palabras del video",
+    "channelPlaceholder": "@canal o nombre",
+    "fromDate": "Fecha inicial",
+    "toDate": "Fecha final",
+    "sourceNative": "Fuente de YouTube · orden nativo",
+    "openSorted": "Abrir resultados ordenados",
+    "pauseFocus": "Pausar concentración",
+    "resumeFocus": "Reactivar concentración",
+    "collected": "recopilados · desplázate para más",
+    "unknownDate": "Fecha de publicación desconocida",
+    "approxDate": "Fecha de publicación estimada",
+    "exactDate": "Fecha de publicación",
+    "language": "Idioma",
+    "auto": "Idioma del navegador",
+    "noDateCount": "sin fecha reconocida (al final del orden por fecha)",
+    "currentQuery": "Usar búsqueda actual de YouTube",
+    "sourceOrderHint": "El orden se aplica en este explorador, no en la fuente nativa de YouTube.",
+    "opening": "Abriendo búsqueda…"
   }
 };
+(function locale(root){
+ const resolve=(v,fallback)=>{const s=String(v||'auto').toLowerCase();return s==='es'||s==='en'?s:String(fallback||'en').toLowerCase().startsWith('es')?'es':'en';};
+ const getBrowser=()=>typeof browser!=='undefined'&&browser.i18n?.getUILanguage?browser.i18n.getUILanguage():typeof navigator!=='undefined'?navigator.language:'en';
+ const resolvePref=v=>resolve(v,getBrowser());
+ async function get(){const d=await browser.storage.local.get('lang');return d.lang==='en'||d.lang==='es'?d.lang:'auto';}
+ async function set(v){await browser.storage.local.set({lang:v==='en'||v==='es'?v:'auto'});}
+ function subscribe(fn){const listener=(changes,area)=>{if(area==='local'&&changes.lang){const v=changes.lang.newValue||'auto';fn(resolvePref(v),v);}};browser.storage.onChanged.addListener(listener);return()=>browser.storage.onChanged.removeListener(listener);}
+ function t(lang,k){return root.VHStrings[resolve(lang,'en')]?.[k]||root.VHStrings.en[k]||k;}
+ function select(e,pref){e.replaceChildren();for(const [v,label] of [['auto',t(resolvePref(pref),'auto')],['en','English'],['es','Español']]){const o=document.createElement('option');o.value=v;o.textContent=label;e.append(o);}e.value=pref;e.setAttribute('aria-label',t(resolvePref(pref),'language'));}
+ const api={resolve,resolvePref,get,set,subscribe,t,select};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.VHI=api;
+})(globalThis);
