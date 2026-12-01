@@ -1,4 +1,4 @@
-# VH Video Finder 0.5.0
+# VH Video Finder 0.5.1
 
 English | [Español](README.es.md)
 
@@ -38,3 +38,9 @@ Run `node --test tests/*.test.js`. Manual testing in Firefox against live YouTub
 - The former likes request now attempts to read exact publication date, views, duration and likes from public watch-page data, with 10 requests per click and retry for unavailable pages. Results excluded due to unknown dates can also be checked. No new permissions. Public data may be unavailable or change; live Firefox verification remains pending.
 
 Upload dates are explicitly labeled when publication dates are unavailable.
+
+## 0.5.1 — maintenance
+- Preserve previously collected results across source reloads, serialize session writes and cleanup, and stop collection when the explorer is gone. Avoid activating a source tab that has navigated away. No extra permissions.
+- Preserve case-sensitive channel IDs, normalize handles and URLs, and avoid duplicate blacklist aliases of the same textual key. Retry partially missing public metadata without deleting already recovered fields. Browser integration still requires manual testing.
+
+- Regression tests exercise concurrent row updates, source reloads, navigation and session cleanup using a mocked browser API.

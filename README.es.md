@@ -1,4 +1,4 @@
-# VH Video Finder 0.5.0
+# VH Video Finder 0.5.1
 
 Español | [English](README.md)
 
@@ -38,3 +38,9 @@ Ejecuta `node --test tests/*.test.js`. Faltan pruebas reales en Firefox/YouTube 
 - La consulta de likes ahora intenta leer fecha exacta, visitas, duración y likes de páginas públicas, 10 por clic, con reintento de páginas no disponibles. También permite consultar resultados excluidos por fecha desconocida. Sin permisos nuevos. Los datos públicos pueden faltar o cambiar; pendiente verificar Firefox real.
 
 Las fechas de carga se identifican cuando la fecha de publicación no está disponible.
+
+## 0.5.1 — mantenimiento
+- Conserva resultados recopilados al recargar fuentes, serializa escrituras y limpieza, detiene la recopilación cuando termina la sesión y evita activar fuentes que cambiaron de página. Sin permisos nuevos.
+- Conserva mayúsculas/minúsculas de IDs de canales, normaliza usuarios y enlaces y evita duplicados de la misma clave textual. Reintenta metadatos parcialmente ausentes sin borrar campos recuperados. Falta prueba manual en Firefox real.
+
+- Pruebas de regresión de escrituras simultáneas, recarga, navegación y limpieza de sesión mediante API de navegador simulada.

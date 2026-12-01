@@ -1,0 +1,25 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),S=require('../state'),F=require('../filters'),C=require('../chronology');
+async function exercise(code,S,F,C,assert){
+ const store={},tabs=new Map(),listeners={},updates=[];let serialId=0;
+ const event=k=>({addListener:fn=>{listeners[k]=fn;}});
+ const storage={get:async keys=>{const o={};for(const k of Array.isArray(keys)?keys:[keys])if(k in store)o[k]=JSON.parse(JSON.stringify(store[k]));return o;},set:async o=>{for(const [k,v] of Object.entries(o))store[k]=JSON.parse(JSON.stringify(v));},remove:async keys=>{for(const k of Array.isArray(keys)?keys:[keys])delete store[k];}};
+ const browser={storage:{session:storage,local:storage},runtime:{getURL:p=>'moz-extension://test/'+p,onMessage:event('message')},tabs:{create:async props=>{const t={id:++serialId,...props};tabs.set(t.id,t);return t;},get:async id=>{if(!tabs.has(id))throw Error('missing tab');return {...tabs.get(id)};},update:async(id,p)=>{if(!tabs.has(id))throw Error('missing tab');Object.assign(tabs.get(id),p);updates.push([id,p]);return tabs.get(id);},remove:async id=>{tabs.delete(id);listeners.removed(id);},onRemoved:event('removed'),onUpdated:event('updated')}};
+ const VH={build:f=>({url:'https://www.youtube.com/results?search_query='+f.query,range:{from:'',to:''}}),sameSearch:(a,b)=>a===b},VHL={validId:id=>/^[a-z]{11}$/.test(id)},VHI={get:async()=>'en'},crypto={randomUUID:()=> 'run-1'};
+ new Function('browser','VH','VHF','VHC','VHS','VHL','VHI','crypto',code)(browser,VH,F,C,S,VHL,VHI,crypto);
+ const send=(m,s)=>listeners.message(m,s),popup={url:'moz-extension://test/popup/index.html'},dash={url:'moz-extension://test/results/index.html?run=run-1',tab:{id:1}};
+ assert.equal(await send({type:'vh-open',form:{query:'q'}},popup),true);
+ const source={tab:{id:2},url:'https://www.youtube.com/results?search_query=q'},a={id:'abcdefghijk',title:'A',url:'https://www.youtube.com/watch?v=abcdefghijk'},b={id:'bcdefghijkl',title:'B',url:'https://www.youtube.com/watch?v=bcdefghijkl'};
+ const msg=rows=>({type:'vh-rows',url:source.url,rows});
+ assert.deepEqual(await Promise.all([send(msg([a]),source),send(msg([b]),source)]),[true,true]);
+ assert.deepEqual(store['rows:run-1:2'].map(r=>r.id),[a.id,b.id]);
+ assert.equal(await send(msg([b]),source),true);assert.equal(store['rows:run-1:2'].length,2);
+ tabs.get(2).url='https://www.youtube.com/watch?v=abcdefghijk';
+ assert.equal(await send({type:'vh-source',run:'run-1',id:2},dash),false);
+ assert.equal(await send({type:'vh-close-sources',run:'run-1'},dash),true);assert.ok(tabs.has(2));
+ await browser.tabs.remove(1);
+ for(let n=0;n<20;n++)await Promise.resolve();
+ assert.equal(await send(msg([a]),source),false);
+ assert.ok(!('run:run-1' in store));assert.ok(!('rows:run-1:2' in store));
+ return true;
+}
+test('background preserves rows, validates sources and cleans ended sessions',()=>exercise(fs.readFileSync(path.join(__dirname,'../background.js'),'utf8'),S,F,C,assert));
